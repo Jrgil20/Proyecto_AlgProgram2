@@ -94,3 +94,18 @@ El proyecto también incluye funciones para consultar y generar reportes:
 El sistema permite guardar y cargar datos desde archivos:
 - `Exportar_Materias`, `Exportar_Cursos`, `Exportar_Personas`: Guardan datos en archivos.
 - `Importar_Materias`, `Importar_Cursos`, `Importar_Personas`: Cargan datos desde archivos.
+
+## Compilación y ejecución
+
+El archivo principal actual es `CentroDeEstudiantes.cpp` (la primera entrega, `Proyecto.cpp`, se conserva como referencia histórica). Incluye compatibilidad para compilar tanto en Windows/MSVC como en Linux/macOS con `g++`:
+
+```bash
+g++ -std=c++11 CentroDeEstudiantes.cpp -o CentroDeEstudiantes
+./CentroDeEstudiantes
+```
+
+El programa lee y guarda los datos en `ArchivoMaterias.txt`, `ArchivoCursos.txt` y `ArchivoPersonas.txt` desde el directorio de ejecución.
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia [MIT](LICENSE).

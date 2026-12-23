@@ -3,6 +3,28 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
+
+/* Compatibilidad con compiladores no MSVC (Linux/macOS/MinGW) */
+#ifndef _MSC_VER
+static char *strupr(char *s)
+{
+	char *p = s;
+	while (p && *p) { *p = (char)toupper((unsigned char)*p); p++; }
+	return s;
+}
+
+template <size_t N>
+static char *gets_s(char (&buffer)[N])
+{
+	if (!fgets(buffer, N, stdin)) buffer[0] = '\0';
+	size_t len = strlen(buffer);
+	if (len > 0 && buffer[len - 1] == '\n') buffer[len - 1] = '\0';
+	return buffer;
+}
+
+#define printf_s printf
+#endif
 
 /*estructuras y tipos secundarios*/
 typedef int year;	typedef int month;	typedef int day; typedef  int Codigo_curso; typedef int Codigo_Materia; const int maxEntero=1294967295;

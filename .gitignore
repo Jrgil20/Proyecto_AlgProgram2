@@ -1,0 +1,23 @@
+# Binarios y objetos compilados
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.so
+*.dll
+a.out
+
+# Directorios de compilación / IDE
+build/
+dist/
+bin/
+obj/
+.vscode/
+.vs/
+*.layout
+*.depend
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
